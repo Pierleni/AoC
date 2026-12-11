@@ -37,23 +37,23 @@ print(acc)
 
 
 
-B = [2026, 2027]
+# B = [2026, 2027]
 
-for l in list(open("./input/d11.txt", 'r'))[::-1]:
-    x, op, y, *cond = l.split()[2:]
+# for l in list(open("./input/d11.txt", 'r'))[::-1]:
+#     x, op, y, *cond = l.split()[2:]
 
-    if op == '+': P = [b - int(y) for b in B]
-    if op == '-': P = [int(x)-b+1 for b in B[::-1]]
+#     if op == '+': P = [b - int(y) for b in B]
+#     if op == '-': P = [int(x)-b+1 for b in B[::-1]]
 
-    if not cond: B = P; continue
+#     if not cond: B = P; continue
 
-    cmp, z = cond[2:]
+#     cmp, z = cond[2:]
 
-    L,R = (B, P) if cmp == '>' else (P, B)
-    cut = int(z) + (cmp == '>')
+#     L,R = (B, P) if cmp == '>' else (P, B)
+#     cut = int(z) + (cmp == '>')
 
-    L = [b for b in L if b < cut]
-    R = [b for b in R if b > cut]
-    B = L + ([cut] if len(L+R) %2 else []) + R
+#     L = [b for b in L if b < cut]
+#     R = [b for b in R if b > cut]
+#     B = L + ([cut] if len(L+R) %2 else []) + R
 
-print(sum(B[1::2]) - sum(B[::2]))
+# print(sum(B[1::2]) - sum(B[::2]))
